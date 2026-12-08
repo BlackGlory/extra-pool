@@ -5,8 +5,6 @@ import { getErrorAsync } from 'return-style'
 import { Deferred, StatefulPromise, StatefulPromiseState } from 'extra-promise'
 import { waitForAllMacrotasksProcessed, waitForTimeout } from '@blackglory/wait-for'
 
-const TIME_ERROR = 1
-
 describe('Pool', () => {
   describe('create', () => {
     describe('pool does not automatically create minimum number of instances', () => {
@@ -338,7 +336,7 @@ describe('Pool', () => {
       await pool.use(pass)
 
       const result1 = pool.size
-      await waitForTimeout(1000 + TIME_ERROR)
+      await waitForTimeout(1000)
       const result2 = pool.size
 
       expect(result1).toBe(1)
@@ -358,9 +356,9 @@ describe('Pool', () => {
       await pool.use(pass)
 
       const result1 = pool.size
-      await waitForTimeout(500 + TIME_ERROR)
+      await waitForTimeout(500)
       await pool.use(pass)
-      await waitForTimeout(500 + TIME_ERROR)
+      await waitForTimeout(500)
       const result2 = pool.size
 
       expect(result1).toBe(1)
